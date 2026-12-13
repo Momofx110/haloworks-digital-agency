@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALOWORKS – Websites for small businesses</title>
+<meta name="description" content="HALOWORKS builds simple, good-looking websites for small businesses in South Africa. Orders and bookings go straight to your WhatsApp.">
+<meta name="theme-color" content="#10161f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10161f;--s:#18212e;--s2:#213044;--tx:#f3efe6;--mu:#a9b3c2;--ac:#ffb84a;--ac2:#ff7a59;--r:18px;
+--h:'Bricolage Grotesque','Trebuchet MS',sans-serif;--b:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:17px/1.6 var(--b);overflow-x:hidden}
+h1,h2,h3{font-family:var(--h);line-height:1.1}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h2{font-size:clamp(28px,5vw,44px);margin-bottom:14px;max-width:16em}
+.lead{color:var(--mu);max-width:36em;margin-bottom:34px}
+.btn{display:inline-block;background:var(--ac);color:#1b1305;font-weight:700;border:0;border-radius:99px;padding:14px 26px;font:700 17px var(--b);cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--tx);border:1.5px solid var(--s2)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+nav{position:sticky;top:0;z-index:9;background:rgba(16,22,31,.85);backdrop-filter:blur(8px);padding-top:env(safe-area-inset-top,0)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:800 21px var(--h);text-decoration:none;letter-spacing:.5px}
+.logo i{color:var(--ac);font-style:normal}
+nav a.l{margin-left:20px;color:var(--mu);text-decoration:none;font-size:15px}
+/* hero: the halo */
+.hero{position:relative;padding:90px 0 110px;overflow:hidden;min-height:560px;display:flex;align-items:center}
+.halo{position:absolute;right:-120px;top:50%;width:560px;height:560px;margin-top:-280px;pointer-events:none}
+.halo b{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);opacity:0;animation:ring 6s ease-out infinite}
+.halo b:nth-child(2){animation-delay:2s}.halo b:nth-child(3){animation-delay:4s}
+.halo::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,var(--ac),var(--ac2) 60%,transparent 72%);filter:blur(6px);animation:glow 4s ease-in-out infinite alternate}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@keyframes glow{to{transform:scale(1.18);opacity:.75}}
+.hero h1{font-size:clamp(40px,8vw,78px);font-weight:800;max-width:10em;margin-bottom:20px}
+.hero p{color:var(--mu);font-size:19px;max-width:28em;margin-bottom:30px}
+.hero .w{position:relative;z-index:1}
+.ticker{display:inline-block;color:var(--ac);min-width:7ch}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 44px}
+.svc div{padding:20px 0;border-top:1px solid var(--s2)}
+.svc h3{font-size:22px;margin-bottom:4px}
+.svc p{color:var(--mu);font-size:16px}
+/* prices */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--s);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.f{background:linear-gradient(160deg,var(--s2),var(--s));outline:2px solid var(--ac)}
+.card .t{font:700 14px var(--b);color:var(--ac)}
+.card h3{font-size:24px}
+.card .pr{font:800 38px var(--h)}
+.card .pr small{font:500 14px var(--b);color:var(--mu)}
+.card p{color:var(--mu);font-size:15px;flex:1}
+.note{color:var(--mu);font-size:15px;margin-top:20px}
+/* steps */
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;counter-reset:n}
+.st div{counter-increment:n}
+.st div::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#1b1305;font:800 20px var(--h);margin-bottom:12px}
+.st p{color:var(--mu);font-size:16px}
+/* wizard */
+#quote{background:var(--s)}
+.wiz{background:var(--bg);border-radius:26px;padding:clamp(22px,5vw,44px);max-width:720px;margin:0 auto;position:relative;overflow:hidden;min-height:430px}
+.bar{height:8px;background:var(--s2);border-radius:9px;margin-bottom:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.cnt{color:var(--mu);font-size:14px;margin-bottom:22px}
+.pane{animation:in .45s cubic-bezier(.2,.9,.3,1)}
+.pane.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(40px)}}
+@keyframes inb{from{opacity:0;transform:translateX(-40px)}}
+.pane h3{font-size:clamp(24px,4.5vw,32px);margin-bottom:6px}
+.pane .sub{color:var(--mu);margin-bottom:20px;font-size:16px}
+label.f{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
+input,textarea{width:100%;background:var(--s);border:2px solid var(--s2);border-radius:14px;padding:13px 15px;color:var(--tx);font:17px var(--b)}
+input:focus,textarea:focus{border-color:var(--ac);outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--s);border:2px solid var(--s2);color:var(--tx);border-radius:99px;padding:10px 18px;font:500 16px var(--b);cursor:pointer;transition:transform .15s,background .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#1b1305;font-weight:700;animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--s);border:2px solid var(--s2);color:var(--tx);border-radius:16px;padding:15px 18px;margin-bottom:10px;cursor:pointer;font:16px var(--b);transition:border-color .2s}
+.opt.on{border-color:var(--ac);background:var(--s2);animation:pop .3s}
+.opt span{color:var(--mu);font-size:14px;display:block}
+.opt b{font:800 20px var(--h);white-space:nowrap;color:var(--ac)}
+.row{display:flex;align-items:center;gap:14px;margin:18px 0}
+.step{width:44px;height:44px;border-radius:50%;border:2px solid var(--s2);background:var(--s);color:var(--tx);font:700 22px var(--b);cursor:pointer}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+.err{color:var(--ac2);font-size:15px;margin-top:10px;min-height:22px}
+.sum{background:var(--s);border-radius:16px;padding:18px 20px}
+.sum div{display:flex;justify-content:space-between;padding:5px 0;gap:12px}
+.sum .tot{border-top:1px solid var(--s2);margin-top:8px;padding-top:12px;font:800 24px var(--h);color:var(--ac)}
+.send{background:#25d366;color:#06240f}
+footer{padding:50px 0;text-align:center;color:var(--mu);font-size:15px}
+@media(max-width:640px){.halo{right:-260px;opacity:.55}nav a.l{display:none}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#top">HALO<i>WORKS</i></a><div><a class="l" href="#what">What we build</a><a class="l" href="#prices">Prices</a><a class="btn" style="padding:9px 18px;font-size:15px;margin-left:20px" href="#quote">Get a quote</a></div></div></nav>
+
+<header class="hero" id="top"><div class="halo" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="w"><h1>Your business, online in <span class="ticker" id="tk">days</span></h1>
+<p>We build simple, good-looking websites for small businesses. Customers order or book straight on your WhatsApp.</p>
+<a class="btn" href="#quote">Start my website</a> <a class="btn g" href="#prices">See prices</a></div></header>
+
+<section id="what"><div class="w"><h2>Websites only. Done properly.</h2>
+<p class="lead">No confusing extras. You get a site that looks professional on any phone and sends customers to you.</p>
+<div class="svc">
+<div><h3>Business websites</h3><p>Who you are, what you do and how to reach you, in one clean place.</p></div>
+<div><h3>Reseller and shop sites</h3><p>Show your products with prices. Each one has an Order on WhatsApp button.</p></div>
+<div><h3>Salon and bakery sites</h3><p>Services, prices and a Book on WhatsApp button for your clients.</p></div>
+<div><h3>Construction and trades</h3><p>Show past projects and let people ask for a quote on WhatsApp.</p></div>
+</div></div></section>
+
+<section id="prices" style="background:var(--s)"><div class="w"><h2>Clear prices. Pay once.</h2>
+<p class="lead">Pick the size that fits your business. Every site includes a WhatsApp button and works on phones.</p>
+<div class="pk">
+<div class="card"><h3>Starter</h3><div class="pr">R600</div><p>One page, up to 3 sections. Quick and simple.</p></div>
+<div class="card f"><span class="t">Most popular</span><h3>Business</h3><div class="pr">R1,200</div><p>Up to 5 pages, photo gallery, contact and WhatsApp enquiry.</p></div>
+<div class="card"><h3>Business Plus</h3><div class="pr">R1,800</div><p>Up to 8 pages, booking enquiries, services and prices.</p></div>
+<div class="card"><h3>Catalogue / Shop</h3><div class="pr">R2,500</div><p>Product catalogue with Order on WhatsApp on every item.</p></div>
+<div class="card"><h3>Online payments</h3><div class="pr"><small>from</small> R3,500</div><p>Customers pay by card (Yoco or PayFast). Custom quote.</p></div>
+</div>
+<p class="note">Extras: extra page R150 · simple logo R250 · monthly updates R150. Your site goes live on a free address like yourname.pages.dev. 50% upfront, 50% when it's delivered.</p></div></section>
+
+<section><div class="w"><h2>How it works</h2><p class="lead">Four steps. You always know what's next.</p>
+<div class="st">
+<div><h3>Answer a few questions</h3><p>Use the quick form below. It takes about two minutes.</p></div>
+<div><h3>We confirm on WhatsApp</h3><p>We check your answers and agree the final price.</p></div>
+<div><h3>Pay 50% to start</h3><p>We send our bank details. Work starts once the deposit arrives.</p></div>
+<div><h3>Your site goes live</h3><p>You approve it, pay the rest and start getting orders.</p></div>
+</div></div></section>
+
+<section id="quote"><div class="w"><h2 style="text-align:center;margin-inline:auto">Let's build yours</h2>
+<p class="lead" style="text-align:center;margin-inline:auto">Answer five quick questions. Nothing is sent until you press the green button at the end.</p>
+<div class="wiz"><div class="bar"><i id="pg"></i></div><div class="cnt" id="ct"></div><div id="pn"></div></div></div></section>
+
+<footer><div class="w"><b>HALOWORKS</b> · Websites for small businesses · South Africa<br><a href="https://wa.me/27784954635">WhatsApp +27 78 495 4635</a><br>© HALOWORKS</div></footer>
+
+<script>
+var PK=[["Starter",600,"One page, up to 3 sections"],["Business",1200,"Up to 5 pages, gallery, contact"],["Business Plus",1800,"Up to 8 pages, booking enquiries"],["Catalogue / Shop",2500,"Product catalogue, order on WhatsApp"],["Online payments",3500,"Card payments. From R3,500, custom quote"]];
+var TY=["Reseller","Salon / Beauty","Bakery / Food","Construction / Trades","Clothing / Fashion","Services","Other"];
+var FT=["Photo gallery","Price list","Contact form","Booking requests","Product catalogue","About us page","Map and hours"];
+var S={name:"",biz:"",type:"",pk:-1,ft:[],xp:0,logo:false,mo:false,date:"",note:""},cur=0,N=5;
+var $=function(i){return document.getElementById(i)},R=function(n){return "R"+n.toLocaleString("en-US")};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function total(){var p=S.pk<0?0:PK[S.pk][1];return p+S.xp*150+(S.logo?250:0)}
+function draw(back){
+ $("pg").style.width=((cur+1)/N*100)+"%";$("ct").textContent="Question "+(cur+1)+" of "+N;
+ var h="";
+ if(cur==0){h='<h3>First, who are we building for?</h3><p class="sub">So we know who to message back.</p><label class="f" for="a">Your name</label><input id="a" autocomplete="name" value="'+esc(S.name)+'"><label class="f" for="b">Business name</label><input id="b" value="'+esc(S.biz)+'"><label class="f">What kind of business?</label><div class="chips">'+TY.map(function(t,i){return '<button class="chip'+(S.type==t?" on":"")+'" data-t="'+i+'">'+t+'</button>'}).join("")+'</div>'}
+ if(cur==1){h='<h3>Great. How big should your site be?</h3><p class="sub">Not sure? Business is where most people start.</p>'+PK.map(function(p,i){return '<button class="opt'+(S.pk==i?" on":"")+'" data-p="'+i+'"><div>'+p[0]+'<span>'+p[2]+'</span></div><b>'+(i==4?"from ":"")+R(p[1])+'</b></button>'}).join("")}
+ if(cur==2){h='<h3>What should customers see?</h3><p class="sub">Tap everything you want. WhatsApp button is always included.</p><div class="chips">'+FT.map(function(t,i){return '<button class="chip'+(S.ft.indexOf(t)>-1?" on":"")+'" data-f="'+i+'">'+t+'</button>'}).join("")+'</div><label class="f">Extra pages (R150 each)</label><div class="row"><button class="step" data-x="-1" aria-label="Fewer">−</button><b style="font:800 26px var(--h);min-width:2ch;text-align:center">'+S.xp+'</b><button class="step" data-x="1" aria-label="More">+</button></div><div class="chips"><button class="chip'+(S.logo?" on":"")+'" data-l="logo">Simple logo +R250</button><button class="chip'+(S.mo?" on":"")+'" data-l="mo">Monthly updates R150/month</button></div>'}
+ if(cur==3){h='<h3>Almost there. Any wishes?</h3><p class="sub">Colours, style, anything you love. Skip what you don\'t know.</p><label class="f" for="d">When would you like it done?</label><input id="d" type="date" value="'+S.date+'"><label class="f" for="n">Tell us about your business</label><textarea id="n" rows="4" placeholder="Example: I sell sneakers. I like black and gold.">'+esc(S.note)+'</textarea>'}
+ if(cur==4){var l='<div><span>'+PK[S.pk][0]+'</span><span>'+(S.pk==4?"from ":"")+R(PK[S.pk][1])+'</span></div>';if(S.xp)l+='<div><span>'+S.xp+' extra page'+(S.xp>1?"s":"")+'</span><span>'+R(S.xp*150)+'</span></div>';if(S.logo)l+='<div><span>Simple logo</span><span>R250</span></div>';
+  h='<h3>Looking good, '+esc(S.name.split(" ")[0])+'!</h3><p class="sub">Here is your estimate. We confirm the final price on WhatsApp.</p><div class="sum">'+l+'<div class="tot"><span>Estimate</span><span>'+(S.pk==4?"from ":"")+R(total())+'</span></div>'+(S.mo?'<div><span>Monthly updates</span><span>R150/month</span></div>':"")+'<div><span>Deposit to start (50%)</span><span>'+R(Math.round(total()/2))+'</span></div></div>'}
+ h+='<div class="err" id="er"></div><div class="nav">'+(cur?'<button class="btn g" id="bk">Back</button>':'<span></span>')+(cur<N-1?'<button class="btn" id="nx">Next</button>':'<a class="btn send" id="sd" target="_blank" rel="noopener">Send on WhatsApp</a>')+'</div>';
+ $("pn").innerHTML='<div class="pane'+(back?" back":"")+'">'+h+'</div>';wire();
+}
+function save(){var a=$("a");if(a){S.name=a.value.trim();S.biz=$("b").value.trim()}var d=$("d");if(d){S.date=d.value;S.note=$("n").value.trim()}}
+function ok(){var e="";if(cur==0&&(!S.name||!S.biz||!S.type))e="Please add your name, business name and pick a business type.";if(cur==1&&S.pk<0)e="Pick a size to continue.";$("er").textContent=e;return !e}
+function msg(){var m="*NEW WEBSITE ENQUIRY*\n_HALOWORKS_\n\n*👤 CLIENT*\nName: "+S.name+"\nBusiness: "+S.biz+"\nType: "+S.type+"\n\n*🌐 WEBSITE*\nPackage: "+PK[S.pk][0]+"\n\n*✅ FEATURES*\n"+(S.ft.length?S.ft.map(function(f){return "• "+f}).join("\n"):"• WhatsApp button only")+"\n";
+ if(S.xp||S.logo||S.mo){m+="\n*➕ EXTRAS*\n"+(S.xp?"• "+S.xp+" extra page(s)\n":"")+(S.logo?"• Simple logo\n":"")+(S.mo?"• Monthly updates\n":"")}
+ m+="\n*💰 ESTIMATE*\n"+(S.pk==4?"From ":"")+R(total())+(S.mo?" + R150/month":"")+"\n\n*📅 WANTED BY*\n"+(S.date||"Not sure yet")+"\n\n*📝 NOTES*\n"+(S.note||"None");return m}
+function wire(){
+ var q=function(s,f){Array.prototype.forEach.call($("pn").querySelectorAll(s),function(el){el.onclick=function(){save();f(el)}})};
+ q("[data-t]",function(e){S.type=TY[e.dataset.t];draw()});
+ q("[data-p]",function(e){S.pk=+e.dataset.p;draw()});
+ q("[data-f]",function(e){var t=FT[e.dataset.f],i=S.ft.indexOf(t);i>-1?S.ft.splice(i,1):S.ft.push(t);draw()});
+ q("[data-x]",function(e){S.xp=Math.max(0,Math.min(12,S.xp+ +e.dataset.x));draw()});
+ q("[data-l]",function(e){S[e.dataset.l]=!S[e.dataset.l];draw()});
+ var n=$("nx");if(n)n.onclick=function(){save();if(ok()){cur++;draw();$("quote").scrollIntoView()}};
+ var b=$("bk");if(b)b.onclick=function(){save();cur--;draw(true)};
+ var s=$("sd");if(s)s.href="https://wa.me/27784954635?text="+encodeURIComponent(msg());
+}
+draw();
+var W=["days","a week","no time"],wi=0;
+setInterval(function(){wi=(wi+1)%W.length;$("tk").textContent=W[wi]},2600);
+</script>
+</body>
+</html>
